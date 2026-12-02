@@ -41,7 +41,7 @@ jobs:
             rails: 7.1.6
           - ruby: ruby:3.4@sha256:4a8ce6f3fffaabf9ef030f091c8e9d0560b6381aa64949a043c83dc123a08433
             rails: 8.0.5.1
-          - ruby: ruby:4.0@sha256:a69f361db050bb2c65ec66ef75411bfc4ce2e1d993ba1179fac4e4ba6ecfe91f
+          - ruby: ruby:4.0@sha256:809c24829068d905f8bddfeea730e76f6ca8b5f676df13369657c43f72875661
             rails: 8.1.4
             coverage: coverage
     env:
