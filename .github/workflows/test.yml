@@ -37,7 +37,7 @@ jobs:
           - ruby: ruby:3.1@sha256:91627f55e8969006aab67d15c92fb930500ff73948803da1330b8a853fecebb5
           - ruby: ruby:3.1@sha256:91627f55e8969006aab67d15c92fb930500ff73948803da1330b8a853fecebb5
             rails: 7.0.10
-          - ruby: ruby:3.3@sha256:18a9db2f8a5679c9f5a042c6d5d5baf10672486e43c4f8b13365294bb0bd7e26
+          - ruby: ruby:3.3@sha256:b4412f52b305201f13b9e4b7c6b3596b9cdc8c86de7c5ded37baa4af80ac2da9
             rails: 7.1.6
           - ruby: ruby:3.4@sha256:c06fcd0ae2ea3125d5dd9f4456f6d09afecaa44fccef3c57ee1ac6912165232e
             rails: 8.0.5.1
