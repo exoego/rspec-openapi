@@ -88,6 +88,16 @@
       "matchPackageNames": [
         "prism"
       ]
+    },
+    {
+      "description": [
+        "The Gemfile caps hanami-router below 3.1. hanami-router 3.1 drops hanami/middleware/app, which Hanami 2.1 and 2.3 load.",
+        "Remove this rule and the cap when the Gemfile moves to Hanami 3.1 or later."
+      ],
+      "enabled": false,
+      "matchPackageNames": [
+        "hanami-router"
+      ]
     }
   ]
 }

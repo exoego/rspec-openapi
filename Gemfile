@@ -22,7 +22,8 @@ if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new('3.0.0')
     gem 'hanami', ENV['HANAMI_VERSION'] || '2.1.0'
   end
   gem 'hanami-controller'
-  gem 'hanami-router'
+  # hanami-router 3.1 drops hanami/middleware/app, which the pinned Hanami versions load
+  gem 'hanami-router', '< 3.1'
 end
 
 gem 'concurrent-ruby', '1.3.8'
