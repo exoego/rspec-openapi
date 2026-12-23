@@ -339,7 +339,7 @@ class << RSpec::OpenAPI::SchemaBuilder
     return true if value == 'true'
     return false if value == 'false'
 
-    Integer(value, exception: false) || value
+    Integer(value, 10, exception: false) || value
   end
 
   # A copy of a recorded value with symbol keys, and the filename of an upload.

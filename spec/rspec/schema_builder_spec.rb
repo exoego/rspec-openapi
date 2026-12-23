@@ -84,6 +84,27 @@ RSpec.describe 'schema builder spec' do
     end
   end
 
+  describe 'numeric query params' do
+    def parameters(query_params)
+      record = RSpec::OpenAPI::Record.new(
+        http_method: 'GET', path: '/products', path_params: {}, query_params: query_params, request_headers: [],
+        status: 200, response_body: {}, response_headers: [], required_request_params: [],
+        response_content_type: 'application/json', response_example_mode: :none, example_enabled: true,
+      )
+      RSpec::OpenAPI::SchemaBuilder.build(record).dig(:paths, :'/products', :get, :parameters)
+    end
+
+    it 'reads a leading zero as a decimal integer, not an octal one' do
+      expect(parameters({ 'page' => '010' }).first.slice(:schema, :example))
+        .to eq(schema: { type: 'integer' }, example: 10)
+    end
+
+    it 'keeps a hexadecimal or binary literal as a string' do
+      expect(parameters({ 'code' => '0x1A', 'flags' => '0b11' }).map { |param| param.slice(:schema, :example) })
+        .to eq([{ schema: { type: 'string' }, example: '0x1A' }, { schema: { type: 'string' }, example: '0b11' }])
+    end
+  end
+
   describe 'enum on a null' do
     def response_schema(response_body, response_enum)
       record = RSpec::OpenAPI::Record.new(
