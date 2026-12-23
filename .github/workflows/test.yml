@@ -37,12 +37,14 @@ jobs:
           - ruby: ruby:3.1@sha256:91627f55e8969006aab67d15c92fb930500ff73948803da1330b8a853fecebb5
           - ruby: ruby:3.1@sha256:91627f55e8969006aab67d15c92fb930500ff73948803da1330b8a853fecebb5
             rails: 7.0.10
+          - ruby: ruby:3.2@sha256:d3bcbd845d26ae1efafcc987f641aa9ac796267b9b857e0f196a2b05070c8330
+            rails: 7.2.4
           - ruby: ruby:3.3@sha256:b4412f52b305201f13b9e4b7c6b3596b9cdc8c86de7c5ded37baa4af80ac2da9
             rails: 7.1.6
           - ruby: ruby:3.4@sha256:c06fcd0ae2ea3125d5dd9f4456f6d09afecaa44fccef3c57ee1ac6912165232e
-            rails: 8.0.5.1
+            rails: 8.0.5.2
           - ruby: ruby:4.0@sha256:d5115d88dd8b35eaea515d02f12c29aba5d2c4db287016914201b2f008a76476
-            rails: 8.1.4
+            rails: 8.1.4.1
             coverage: coverage
     env:
       RAILS_VERSION: ${{ matrix.rails == '' && '6.1.7.10' || matrix.rails }}
