@@ -1,4 +1,4 @@
-# rspec-openapi [![Gem Version](https://badge.fury.io/rb/rspec-openapi.svg)](https://rubygems.org/gems/rspec-openapi) [![test](https://github.com/exoego/rspec-openapi/actions/workflows/test.yml/badge.svg)](https://github.com/exoego/rspec-openapi/actions/workflows/test.yml) [![codecov](https://codecov.io/gh/exoego/rspec-openapi/branch/master/graph/badge.svg?token=egYm6AlxkD)](https://codecov.io/gh/exoego/rspec-openapi) [![Ruby-toolbox](https://img.shields.io/badge/ruby-toolbox-a61414?cacheSeconds=31536000)](https://www.ruby-toolbox.com/projects/rspec-openapi) [![DeepWiki](https://img.shields.io/badge/See_on-DeepWiki-blue)](https://deepwiki.com/exoego/rspec-openapi) [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/exoego/rspec-openapi?utm_source=badge)
+# rspec-openapi [![Gem Version](https://badge.fury.io/rb/rspec-openapi.svg)](https://rubygems.org/gems/rspec-openapi) [![test](https://github.com/exoego/rspec-openapi/actions/workflows/test.yml/badge.svg)](https://github.com/exoego/rspec-openapi/actions/workflows/test.yml) [![codecov](https://codecov.io/gh/exoego/rspec-openapi/branch/master/graph/badge.svg?token=egYm6AlxkD)](https://codecov.io/gh/exoego/rspec-openapi) [![Ruby-toolbox](https://img.shields.io/badge/ruby-toolbox-a61414?cacheSeconds=31536000)](https://www.ruby-toolbox.com/projects/rspec-openapi) [![DeepWiki](https://img.shields.io/badge/See_on-DeepWiki-blue)](https://deepwiki.com/exoego/rspec-openapi)
 
 Generate OpenAPI schema from RSpec request specs.
 
@@ -1133,22 +1133,6 @@ Existing RSpec plugins which have OpenAPI integration:
 * Heavily inspired by [r7kamura/autodoc](https://github.com/r7kamura/autodoc)
 * Originally created by [k0kubun](https://github.com/k0kubun) and the ownership was transferred
   to [exoego](https://github.com/exoego) in 2022-11-29.
-
-## Benchmarks
-
-`benchmarks/` measures the work rspec-openapi adds to a test run: building the schema of each recorded request, and
-writing the whole document (new or updated, YAML or JSON) at the end of the run.
-
-```bash
-$ bundle exec rake bench                  # all benchmarks
-$ bundle exec rake "bench[schema_builder]" # benchmarks whose name contains "schema_builder"
-```
-
-Run locally, it prints the mean time of each benchmark. The first run downloads and builds
-[instrument-hooks](https://github.com/CodSpeedHQ/instrument-hooks), a C library through which the benchmarks report to
-[CodSpeed](https://codspeed.io). The `CodSpeed` workflow runs them in CPU simulation on every pull request and on
-`master`, and reports performance changes on the pull request. To get the same measurements locally, install the
-[CodSpeed CLI](https://codspeed.io/docs/cli) and run `codspeed run -m simulation -- bundle exec rake bench`.
 
 ## Releasing
 
