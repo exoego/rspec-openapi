@@ -84,6 +84,25 @@ RSpec.describe 'schema builder spec' do
     end
   end
 
+  describe 'path templates' do
+    def path_keys(path, path_params)
+      record = RSpec::OpenAPI::Record.new(
+        http_method: 'GET', path: path, path_params: path_params, query_params: {}, request_headers: [],
+        status: 200, response_body: {}, response_headers: [], required_request_params: [],
+        response_content_type: 'application/json', response_example_mode: :none,
+      )
+      RSpec::OpenAPI::SchemaBuilder.build(record)[:paths].keys
+    end
+
+    it 'turns a glob segment into a path parameter' do
+      expect(path_keys('/files/*filepath', { filepath: 'a/b' })).to eq([:'/files/{filepath}'])
+    end
+
+    it 'keeps a literal suffix after a named segment out of the parameter name' do
+      expect(path_keys('/avatars/:id.png', { id: '7' })).to eq([:'/avatars/{id}.png'])
+    end
+  end
+
   describe 'enum on a null' do
     def response_schema(response_body, response_enum)
       record = RSpec::OpenAPI::Record.new(

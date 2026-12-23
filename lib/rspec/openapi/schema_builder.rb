@@ -362,9 +362,9 @@ class << RSpec::OpenAPI::SchemaBuilder
 
   # gsub copies the path even when nothing matches.
   def normalize_path(path)
-    return path unless path.include?(':')
+    return path unless path.include?(':') || path.include?('*')
 
-    path.gsub(%r{/:([^:/]+)}, '/{\1}')
+    path.gsub(%r{/[:*](\w+)}, '/{\1}')
   end
 
   # sub copies the content type even when it carries no parameters.
