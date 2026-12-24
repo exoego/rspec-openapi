@@ -28,6 +28,6 @@ jobs:
         with:
           persist-credentials: false
       # The profile is set in .github/jactionlint.yaml
-      - uses: jdx/jactionlint@a802612e0846e690cda57bfdd3113b53cf4683a2 # v2.7.2
+      - uses: jdx/jactionlint@89e2bcc95c89e7d4509061a19636c436f808a726 # v3.0.0
         with:
           strict-exit: true
