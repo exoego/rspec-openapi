@@ -237,6 +237,7 @@ RSpec::OpenAPI.example_types = %i[request]
 
 # Configure which path params to ignore
 # :controller and :action always exist. :format is added when routes is configured as such.
+# An ignored param that is a segment of the route, such as a required `.:format`, stays in the path as its value.
 RSpec::OpenAPI.ignored_path_params = %i[controller action format]
 
 # Configure which paths to ignore.
@@ -585,6 +586,8 @@ end
 
 - Each `{param}` placeholder matches a single path segment independently, so multi-segment
   templates such as `'DELETE /orgs/{org_id}/members/{user_id}'` work as expected.
+- A glob route spans several segments. Select it by the path it is documented under, such as
+  `'GET /files/{filepath}'` for the Rails route `/files/*filepath`.
 - When several requests match the pattern, the last one wins.
 - It works for both Rails (`ActionDispatch::IntegrationTest`) and `Rack::Test`-based specs
   (e.g. Roda, Hanami).

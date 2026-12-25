@@ -41,15 +41,21 @@ module RSpec::OpenAPI::ExchangeRecorder
 
     # Returns the exchange matching a `"METHOD /path/template"` pattern.
     #
+    # A placeholder stands for one segment of the request path, and a glob
+    # spans several. So when no request path matches, the pattern is compared
+    # with the path each request is documented under, which the block gives.
+    #
     # @param [String] pattern e.g. "DELETE /resources/{id}"
+    # @yieldparam [ActionDispatch::Request] request
+    # @yieldreturn [String]
     # @return [Array(ActionDispatch::Request, ActionDispatch::TestResponse)]
     def fetch(pattern)
       method, path_template = parse_pattern(pattern)
       path_matcher = path_template_to_regexp(path_template)
 
-      found = recorded.reverse_each.find do |request, _response|
-        request.request_method.to_s.upcase == method && request.path.match?(path_matcher)
-      end
+      issued = recorded.reverse_each.select { |request, _response| request.request_method.to_s.upcase == method }
+      found = issued.find { |request, _response| request.path.match?(path_matcher) } ||
+              issued.find { |request, _response| yield(request) == path_template }
       return found if found
 
       raise ArgumentError, no_match_message(pattern)

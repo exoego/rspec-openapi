@@ -5,6 +5,80 @@ info:
   version: 1.0.0
 servers: []
 paths:
+  "/path_templates/archive":
+    get:
+      summary: GET /path_templates/archive
+      tags: []
+      responses:
+        '200':
+          description: serves a route without its optional segments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
+  "/path_templates/archive/{year}":
+    get:
+      summary: GET /path_templates/archive/:year
+      tags: []
+      parameters:
+      - name: year
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 2026
+      responses:
+        '200':
+          description: serves a route with the outer optional segment
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
+  "/path_templates/archive/{year}/{month}":
+    get:
+      summary: GET /path_templates/archive/:year/:month
+      tags: []
+      parameters:
+      - name: month
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 12
+      - name: year
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 2026
+      responses:
+        '200':
+          description: serves a route with both optional segments
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
   "/path_templates/avatars/{id}.png":
     get:
       summary: GET /path_templates/avatars/:id.png
@@ -44,6 +118,122 @@ paths:
       responses:
         '200':
           description: serves a glob route
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
+  "/path_templates/flights/{from}-{to}":
+    get:
+      summary: GET /path_templates/flights/:from-:to
+      tags: []
+      parameters:
+      - name: from
+        in: path
+        required: true
+        schema:
+          type: string
+        example: NRT
+      - name: to
+        in: path
+        required: true
+        schema:
+          type: string
+        example: HND
+      responses:
+        '200':
+          description: serves a route with two parameters in a segment
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
+  "/path_templates/home":
+    get:
+      summary: GET /path_templates/home
+      tags: []
+      responses:
+        '200':
+          description: serves the default locale
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
+  "/path_templates/rack/time/12:30":
+    get:
+      summary: GET /path_templates/rack/time/12:30
+      responses:
+        '200':
+          description: serves a Rack app on a path with a colon of its own
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
+  "/path_templates/reports/{id}.csv":
+    get:
+      summary: GET /path_templates/reports/:id.csv
+      tags: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 7
+      responses:
+        '200':
+          description: serves a route that requires a format
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
+  "/{locale}/path_templates/home":
+    get:
+      summary: GET /:locale/path_templates/home
+      tags: []
+      parameters:
+      - name: locale
+        in: path
+        required: true
+        schema:
+          type: string
+        example: ja
+      responses:
+        '200':
+          description: serves a locale named in the URL
           content:
             application/json:
               schema:
