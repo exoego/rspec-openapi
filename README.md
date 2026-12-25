@@ -237,6 +237,7 @@ RSpec::OpenAPI.example_types = %i[request]
 
 # Configure which path params to ignore
 # :controller and :action always exist. :format is added when routes is configured as such.
+# An ignored param that is a segment of the route, such as a required `.:format`, stays in the path as its value.
 RSpec::OpenAPI.ignored_path_params = %i[controller action format]
 
 # Configure which paths to ignore.

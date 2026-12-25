@@ -29,11 +29,29 @@ class << RSpec::OpenAPI::SchemaBuilder
     http_method = record.http_method.downcase
     {
       paths: {
-        normalize_path(record.path).to_sym => {
+        path_key(record.path, record.path_params).to_sym => {
           http_method.to_sym => build_operation(record, http_method),
         },
       },
     }
+  end
+
+  # The path a request is documented under.
+  #
+  # A raw path may hold a colon or an asterisk of its own, as in `/time/12:30`,
+  # so only the name of a path parameter is taken for a dynamic segment.
+  #
+  # @param [String] path
+  # @param [Hash] path_params
+  # @return [String]
+  def path_key(path, path_params)
+    # gsub copies the path even when nothing matches.
+    return path unless path.include?(':') || path.include?('*')
+
+    path.gsub(/[:*](\w+)/) do |segment|
+      name = Regexp.last_match(1)
+      path_params.key?(name.to_sym) ? "{#{name}}" : segment
+    end
   end
 
   private
@@ -360,13 +378,6 @@ class << RSpec::OpenAPI::SchemaBuilder
   # A record may hold what the metadata of a whole example group holds.
   def copy(value)
     RSpec::OpenAPI::KeyTransformer.symbolize(value)
-  end
-
-  # gsub copies the path even when nothing matches.
-  def normalize_path(path)
-    return path unless path.include?(':') || path.include?('*')
-
-    path.gsub(%r{/[:*](\w+)}, '/{\1}')
   end
 
   # sub copies the content type even when it carries no parameters.

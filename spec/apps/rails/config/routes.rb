@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   mount ::MyEngine::Engine => '/my_engine'
   mount ::RackTest::App.new, at: '/rack'
+  # A Rack app has no route template, so its path is recorded as requested.
+  mount ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"ok":true}']] }, at: '/path_templates/rack'
 
   get '/my_engine/test' => ->(_env) { [200, { 'Content-Type' => 'text/plain' }, ['ANOTHER TEST']] }
 
@@ -250,11 +252,16 @@ Rails.application.routes.draw do
     get '/keyword_fields/security' => ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"security":"guest","parameters":[]}']] }
     get '/keyword_fields/required' => ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"properties":{"a":1},"required":[],"meta":{}}']] }
 
-    # Routes for the path templates spec. One holds a glob segment, the other
-    # a literal right after a parameter.
+    # Routes for the path templates spec. Each holds a shape other than a plain
+    # `/:name`. The locale has a default, so Rails reports one even for a URL
+    # that leaves it out.
     path_template = ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"ok":true}']] }
     get '/path_templates/files/*filepath' => path_template
     get '/path_templates/avatars/:id.png' => path_template
+    get '/path_templates/flights/:from-:to' => path_template
+    get '/path_templates/archive(/:year(/:month))' => path_template
+    get '(/:locale)/path_templates/home', to: path_template, defaults: { locale: 'en' }
+    get '/path_templates/reports/:id', to: path_template, format: true
 
     # Test routes for description preservation with example_mode :none
     get '/description_preserve_test' => ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"status":"ok"}']] }

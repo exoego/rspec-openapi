@@ -27,4 +27,54 @@ RSpec.describe 'path templates', type: :request do
       expect(response.status).to eq(200)
     end
   end
+
+  describe 'GET /path_templates/flights/:from-:to' do
+    it 'serves a route with two parameters in a segment' do
+      get '/path_templates/flights/NRT-HND'
+      expect(response.status).to eq(200)
+    end
+  end
+
+  describe 'GET /path_templates/archive(/:year(/:month))' do
+    it 'serves a route without its optional segments' do
+      get '/path_templates/archive'
+      expect(response.status).to eq(200)
+    end
+
+    it 'serves a route with the outer optional segment' do
+      get '/path_templates/archive/2026'
+      expect(response.status).to eq(200)
+    end
+
+    it 'serves a route with both optional segments' do
+      get '/path_templates/archive/2026/12'
+      expect(response.status).to eq(200)
+    end
+  end
+
+  describe 'GET (/:locale)/path_templates/home' do
+    it 'serves the default locale' do
+      get '/path_templates/home'
+      expect(response.status).to eq(200)
+    end
+
+    it 'serves a locale named in the URL' do
+      get '/ja/path_templates/home'
+      expect(response.status).to eq(200)
+    end
+  end
+
+  describe 'GET /path_templates/reports/:id.:format' do
+    it 'serves a route that requires a format' do
+      get '/path_templates/reports/7.csv'
+      expect(response.status).to eq(200)
+    end
+  end
+
+  describe 'GET /path_templates/rack/time/12:30' do
+    it 'serves a Rack app on a path with a colon of its own' do
+      get '/path_templates/rack/time/12:30'
+      expect(response.status).to eq(200)
+    end
+  end
 end
