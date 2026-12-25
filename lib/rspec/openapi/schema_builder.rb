@@ -339,7 +339,9 @@ class << RSpec::OpenAPI::SchemaBuilder
     return true if value == 'true'
     return false if value == 'false'
 
-    Integer(value, 10, exception: false) || value
+    # "007", "0x1A" and "1_000" are not how an integer prints, so they stay strings.
+    integer = Integer(value, 10, exception: false)
+    integer && integer.to_s == value ? integer : value
   end
 
   # A copy of a recorded value with symbol keys, and the filename of an upload.

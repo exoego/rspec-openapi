@@ -1,0 +1,96 @@
+---
+openapi: 3.2.0
+info:
+  title: rspec-openapi
+  version: 1.0.0
+servers: []
+paths:
+  "/param_casting/items/{id}":
+    get:
+      summary: GET /param_casting/items/:id
+      tags: []
+      parameters:
+      - name: X-Tenant
+        in: header
+        required: true
+        schema:
+          type: string
+        example: '0042'
+      - name: amount
+        in: query
+        required: false
+        schema:
+          type: string
+        example: '1_000'
+      - name: code
+        in: query
+        required: false
+        schema:
+          type: string
+        example: '0x1A'
+      - name: count
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 0
+      - name: flags
+        in: query
+        required: false
+        schema:
+          type: string
+        example: '0b11'
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: '007'
+      - name: month
+        in: query
+        required: false
+        schema:
+          type: string
+        example: '08'
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: -5
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+        example: 2
+      - name: phone
+        in: query
+        required: false
+        schema:
+          type: string
+        example: '09012345678'
+      - name: zip
+        in: query
+        required: false
+        schema:
+          type: string
+        example: '0600000'
+      responses:
+        '200':
+          description: returns the item
+          headers:
+            X-Build:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                required:
+                - ok
+              example:
+                ok: true
