@@ -14,9 +14,15 @@ RSpec::OpenAPI.path = File.expand_path(
 # Route shapes other than a plain `/:name`. The outer spec asserts the path
 # keys these become.
 RSpec.describe 'path templates', type: :request do
-  describe 'GET /path_templates/files/*filepath' do
+  # A `{param}` of request_pattern stands for one segment, and the glob spans
+  # three here. The pattern names the path this request is documented under.
+  describe 'GET /path_templates/files/*filepath',
+           openapi: { request_pattern: 'GET /path_templates/files/{filepath}' } do
     it 'serves a glob route' do
       get '/path_templates/files/docs/2026/readme'
+      expect(response.status).to eq(200)
+
+      get '/path_templates/archive'
       expect(response.status).to eq(200)
     end
   end

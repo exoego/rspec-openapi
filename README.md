@@ -586,6 +586,8 @@ end
 
 - Each `{param}` placeholder matches a single path segment independently, so multi-segment
   templates such as `'DELETE /orgs/{org_id}/members/{user_id}'` work as expected.
+- A glob route spans several segments. Select it by the path it is documented under, such as
+  `'GET /files/{filepath}'` for the Rails route `/files/*filepath`.
 - When several requests match the pattern, the last one wins.
 - It works for both Rails (`ActionDispatch::IntegrationTest`) and `Rack::Test`-based specs
   (e.g. Roda, Hanami).

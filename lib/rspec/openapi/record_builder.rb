@@ -28,9 +28,12 @@ class << RSpec::OpenAPI::RecordBuilder = Object.new
 
   def select_request_response(context, example, extractor)
     pattern = RSpec::OpenAPI::ExchangeRecorder.pattern_for(example)
-    return RSpec::OpenAPI::ExchangeRecorder.fetch(pattern) if pattern
+    return extractor.request_response(context) unless pattern
 
-    extractor.request_response(context)
+    RSpec::OpenAPI::ExchangeRecorder.fetch(pattern) do |request|
+      attributes = extractor.request_attributes(request, example)
+      RSpec::OpenAPI::SchemaBuilder.path_key(attributes[:path], attributes[:path_params])
+    end
   end
 
   def build_record(title, request, response, attributes)
