@@ -250,6 +250,12 @@ Rails.application.routes.draw do
     get '/keyword_fields/security' => ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"security":"guest","parameters":[]}']] }
     get '/keyword_fields/required' => ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"properties":{"a":1},"required":[],"meta":{}}']] }
 
+    # Routes for the path templates spec. One holds a glob segment, the other
+    # a literal right after a parameter.
+    path_template = ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"ok":true}']] }
+    get '/path_templates/files/*filepath' => path_template
+    get '/path_templates/avatars/:id.png' => path_template
+
     # Test routes for description preservation with example_mode :none
     get '/description_preserve_test' => ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"status":"ok"}']] }
     get '/description_overwrite_test' => ->(_env) { [200, { 'Content-Type' => 'application/json' }, ['{"status":"ok"}']] }
