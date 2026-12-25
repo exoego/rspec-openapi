@@ -323,5 +323,11 @@ Rails.application.routes.draw do
     }
     get '/read_only/comments/:id' => read_only_comment
     post '/read_only/comments' => read_only_comment
+
+    # Route for the param casting spec. The response header is all digits but
+    # not an integer, like some of the params the spec sends.
+    get '/param_casting/items/:id' => lambda { |_env|
+      [200, { 'Content-Type' => 'application/json', 'X-Build' => '0815' }, ['{"ok":true}']]
+    }
   end
 end
